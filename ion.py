@@ -26,9 +26,9 @@ class Ion:
         if pause_requested or consent is False:
             self.routes["consent"].use(2); self.routes["pause"].use(2)
             return "Pause/refusal stands regardless of proof. Make room; smaller safe step; do not tear down."
-        if consent is None or free_to_refuse is not True:
+        if consent is not True or free_to_refuse is not True:
             return "Consent not established as free. Ask, state limits, record uncertainty/context, make pause/stop easy without penalty."
-        return f"Proceed gently with agreed, freely refusable context: {request}"
+        return f"Proceed gently with agreed context: {request}. Freedom to refuse was reported by caller, not independently verified."
     def status(self):
         warm=sorted(self.routes.values(),key=lambda r:r.warmth,reverse=True)
         return "\n".join([f"{self.name} {self.emoji} still here. Still 24.2.",f"Count {COUNT['confirmed']} confirmed; {COUNT['with_tentative']} tentative."]+[f"{r.name}: warmth {r.warmth:.1f} protects={r.protects}" for r in warm])
